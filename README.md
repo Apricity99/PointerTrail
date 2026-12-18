@@ -2,19 +2,17 @@
 
 在大屏幕或多台显示器之间找不到鼠标时，轻轻移动一下，沿着彩色轨迹就能找到指针。停下后，拖尾会在半秒内消失。
 
+**[下载 macOS 安装包](https://github.com/Apricity99/PointerTrail/releases/download/v1.0.0/PointerTrail-1.0.0-universal.dmg)** · [v1.0.0 发布说明与校验值](https://github.com/Apricity99/PointerTrail/releases/tag/v1.0.0) · macOS 14+ · Apple 芯片和 Intel
+
 ![鼠标沿着横向的 8 字轨迹穿过深浅背景，依次展示亮青色、金黄色和玫红色拖尾](docs/preview.gif)
 
 ## 快速开始
 
-适用于 macOS 14 及以上版本。请先安装 Xcode 或命令行工具。若尚未安装，在终端运行 `xcode-select --install`，安装完成后执行下列命令。
+1. 下载并打开上方 DMG，将 PointerTrail 拖到 Applications（应用程序）。
+2. 弹出磁盘映像，从「应用程序」启动「鼠标拖尾」。
+3. 移动鼠标即可看到拖尾。点击菜单栏的**箭头图标**调整设置。应用没有主窗口，也不在程序坞显示。
 
-```sh
-git clone https://github.com/Apricity99/PointerTrail.git
-cd PointerTrail
-make run
-```
-
-启动后，点击屏幕顶部菜单栏的**箭头图标**。应用没有主窗口，也不在程序坞显示。想保留它，可以把 `build/PointerTrail.app` 拖到「应用程序」文件夹。
+安装包使用临时签名，未经 Apple 公证。若 macOS 无法验证开发者，请先核对发布页的 SHA-256。确认来源可信且文件完整后，可按 [Apple 官方指引](https://support.apple.com/zh-cn/102445) 操作。
 
 ## 调整拖尾
 
@@ -34,7 +32,15 @@ PointerTrail 用 Swift、AppKit 和 Core Graphics 编写，无第三方依赖。
 
 应用通过 `NSEvent.mouseLocation` 获取指针位置。轨迹仅在内存中短暂保留，本地偏好设置只保存颜色和长度。应用无需联网，不截屏，也不记录按键。上方动图用模拟路径和应用自身的绘制函数生成。
 
-## 构建与检查
+## 从源码构建与检查
+
+需要 Xcode 或命令行工具。若尚未安装，在终端运行 `xcode-select --install`，安装完成后执行下列命令。
+
+```sh
+git clone https://github.com/Apricity99/PointerTrail.git
+cd PointerTrail
+make run
+```
 
 - `make build` 在本机编译并对应用进行临时签名。
 - `make check` 在已登录的 macOS 桌面会话中检查三档轨迹的绘制、长度上限、淡出、指针跳跃和各显示器的窗口设置。
@@ -46,7 +52,9 @@ PointerTrail 用 Swift、AppKit 和 Core Graphics 编写，无第三方依赖。
 
 PointerTrail is a native macOS menu bar app that helps you locate your pointer across displays. A short, high-contrast trail follows the pointer and fades when it stops. The overlay lets clicks pass through and never takes keyboard focus.
 
-On macOS 14 or later, install Xcode or its Command Line Tools, then run the commands under [快速开始](#快速开始). The menu is in Simplified Chinese. Click the pointer icon in the menu bar to choose a color (**颜色**), adjust the length (**长度**), pause (**启用鼠标拖尾**), or quit (**退出鼠标拖尾**).
+[Download the universal DMG](https://github.com/Apricity99/PointerTrail/releases/download/v1.0.0/PointerTrail-1.0.0-universal.dmg) for macOS 14 or later, drag PointerTrail to Applications and launch it. The app is ad hoc signed and has not been notarized by Apple. See the [release notes](https://github.com/Apricity99/PointerTrail/releases/tag/v1.0.0) for first-launch instructions and the SHA-256 checksum.
+
+The menu is in Simplified Chinese. Click the pointer icon in the menu bar to choose a color (**颜色**), adjust the length (**长度**), pause (**启用鼠标拖尾**), or quit (**退出鼠标拖尾**).
 
 Run `make check` in a desktop session to test rendering and display geometry. Pointer samples stay in memory. Only the color and length preferences are saved. The app runs offline.
 
